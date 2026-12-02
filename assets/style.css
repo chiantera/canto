@@ -1,0 +1,396 @@
+/* Canto di Natale — foglio di stile unico.
+   Palette: nebbia di Londra (carta), fuliggine (inchiostro), agrifoglio e bacca. */
+
+:root {
+  --carta: #e3e6df;
+  --carta-2: #d7dbd2;
+  --inchiostro: #1f2b33;
+  --fumo: #56626a;
+  --agrifoglio: #285640;
+  --bacca: #a1222d;
+  --riga: #1f2b33;
+  --riga-tenue: rgba(31, 43, 51, 0.28);
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+    "URW Palladio L", P052, Georgia, "DejaVu Serif", serif;
+  --misura: 36rem;
+  --margine: 16px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --carta: #141b21;
+    --carta-2: #1c252c;
+    --inchiostro: #d8ddd5;
+    --fumo: #98a39f;
+    --agrifoglio: #86bc9c;
+    --bacca: #e2747d;
+    --riga: #d8ddd5;
+    --riga-tenue: rgba(216, 221, 213, 0.25);
+  }
+}
+:root[data-theme="dark"] {
+  --carta: #141b21;
+  --carta-2: #1c252c;
+  --inchiostro: #d8ddd5;
+  --fumo: #98a39f;
+  --agrifoglio: #86bc9c;
+  --bacca: #e2747d;
+  --riga: #d8ddd5;
+  --riga-tenue: rgba(216, 221, 213, 0.25);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--carta);
+  color: var(--inchiostro);
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  line-height: 1.62;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures oldstyle-nums;
+  hyphens: manual;
+  overflow-wrap: break-word;
+}
+@media (max-width: 40rem) {
+  main p, main dd { hyphens: auto; hyphenate-limit-chars: 8 3 3; }
+  .sommario { hyphens: manual; }
+}
+
+/* ---------- link e focus ---------- */
+a {
+  color: var(--agrifoglio);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible {
+  outline: 2px solid var(--bacca);
+  outline-offset: 3px;
+}
+
+.salta {
+  position: absolute;
+  left: var(--margine);
+  top: -3rem;
+  background: var(--inchiostro);
+  color: var(--carta);
+  padding: 0.4rem 0.8rem;
+  z-index: 10;
+}
+.salta:focus { top: 0.5rem; }
+
+/* ---------- testata ---------- */
+.testata {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.1rem var(--margine) 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  border-bottom: 1px solid var(--riga-tenue);
+}
+.marchio {
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--inchiostro);
+  text-decoration: none;
+}
+.testata ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.2rem;
+  font-size: 1rem;
+}
+.testata ul a {
+  color: var(--fumo);
+  text-decoration: none;
+}
+.testata ul a:hover { color: var(--inchiostro); text-decoration: underline; }
+.testata ul a[aria-current] {
+  color: var(--inchiostro);
+  text-decoration: underline;
+  text-decoration-color: var(--bacca);
+}
+
+/* ---------- corpo ---------- */
+main {
+  max-width: calc(var(--misura) + 2 * var(--margine));
+  margin: 0 auto;
+  padding: 2.5rem var(--margine) 4rem;
+}
+
+h1, h2, h3 {
+  font-weight: normal;
+  line-height: 1.15;
+  hyphens: manual;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.2rem, 7vw, 3.25rem);
+  margin: 0 0 0.6rem;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.65rem;
+  margin: 2.8rem 0 0.8rem;
+}
+h3 {
+  font-size: 1.25rem;
+  font-style: italic;
+  margin: 2rem 0 0.4rem;
+}
+
+p { margin: 0 0 1rem; }
+
+.sommario {
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: var(--fumo);
+  font-style: italic;
+  margin-bottom: 2.2rem;
+}
+
+/* capolettera sul primo paragrafo del testo */
+.capolettera::first-letter {
+  float: left;
+  font-size: 4.1em;
+  line-height: 0.82;
+  padding: 0.06em 0.08em 0 0;
+  color: var(--bacca);
+}
+
+em, cite, i { font-style: italic; }
+
+ul.elenco, ol.elenco { padding-left: 1.3rem; }
+ul.elenco li, ol.elenco li { margin-bottom: 0.4rem; }
+
+hr {
+  border: 0;
+  height: 1px;
+  background: var(--riga-tenue);
+  margin: 2.5rem 0;
+}
+
+/* ---------- citazioni: originale + traduzione ---------- */
+.citazione {
+  margin: 2rem 0;
+  padding: 0 0 0 1.6rem;
+  position: relative;
+}
+.citazione::before {
+  content: "\201C";
+  position: absolute;
+  left: -0.15rem;
+  top: -0.55rem;
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--bacca);
+}
+.citazione blockquote {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+.citazione blockquote p { margin: 0; }
+.citazione figcaption {
+  margin-top: 0.5rem;
+  color: var(--fumo);
+  font-size: 1.02rem;
+  font-style: italic;
+}
+
+/* ---------- pagina del titolo (home) ---------- */
+.frontespizio {
+  text-align: center;
+  padding: 1.5rem 0 2.5rem;
+}
+.frontespizio .autore {
+  font-size: 1.1rem;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  color: var(--fumo);
+  margin: 0 0 1.2rem;
+}
+.frontespizio h1 {
+  font-size: clamp(3rem, 13vw, 5.4rem);
+  line-height: 0.98;
+  margin: 0;
+}
+.frontespizio .in-prosa {
+  font-style: italic;
+  font-size: 1.35rem;
+  margin: 0.8rem 0 0.2rem;
+}
+.frontespizio .ovvero {
+  font-size: 1.05rem;
+  color: var(--fumo);
+  margin: 0;
+}
+.frontespizio .ovvero span { display: block; font-size: 1.3rem; color: var(--inchiostro); }
+.frontespizio .data {
+  margin-top: 1.4rem;
+  font-size: 1rem;
+  color: var(--fumo);
+}
+
+/* ---------- il pentagramma: cinque strofe, cinque righe ---------- */
+.pentagramma {
+  list-style: none;
+  margin: 1rem 0 2.5rem;
+  padding: 0;
+  position: relative;
+}
+.pentagramma li { margin: 0; }
+.pentagramma a {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  align-items: end;
+  column-gap: 0.6rem;
+  padding: 1.1rem 0 0.2rem;
+  border-bottom: 1px solid var(--riga);
+  color: var(--inchiostro);
+  text-decoration: none;
+}
+.pentagramma .num {
+  font-size: 1.05rem;
+  color: var(--fumo);
+  font-variant-numeric: lining-nums;
+  align-self: center;
+  grid-row: span 2;
+}
+.pentagramma .titolo {
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+.pentagramma .nota {
+  font-size: 0.98rem;
+  font-style: italic;
+  color: var(--fumo);
+  line-height: 1.35;
+}
+.pentagramma a:hover .titolo { color: var(--agrifoglio); }
+.pentagramma a:hover { border-bottom-color: var(--agrifoglio); }
+
+/* versione ridotta, in testa alle strofe */
+.pentagramma.ridotto { margin: 0 0 2.4rem; }
+.pentagramma.ridotto a {
+  grid-template-columns: 1.8rem 1fr;
+  padding: 0.35rem 0 0.05rem;
+  border-bottom-color: var(--riga-tenue);
+  font-size: 0.95rem;
+}
+.pentagramma.ridotto .num { font-size: 0.9rem; grid-row: auto; }
+.pentagramma.ridotto .titolo { font-size: 0.98rem; color: var(--fumo); }
+.pentagramma.ridotto a[aria-current] {
+  border-bottom: 2px solid var(--bacca);
+}
+.pentagramma.ridotto a[aria-current] .titolo,
+.pentagramma.ridotto a[aria-current] .num { color: var(--bacca); }
+
+.occhiello {
+  color: var(--fumo);
+  font-size: 1.05rem;
+  margin: -0.2rem 0 1.4rem;
+}
+
+/* ---------- navigazione tra strofe ---------- */
+.avanti-indietro {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--riga);
+  font-size: 1.02rem;
+}
+.avanti-indietro a { text-decoration: none; max-width: 48%; }
+.avanti-indietro a:hover span { text-decoration: underline; }
+.avanti-indietro small {
+  display: block;
+  color: var(--fumo);
+  font-size: 0.9rem;
+}
+.avanti-indietro .succ { text-align: right; margin-left: auto; }
+
+/* ---------- personaggi ---------- */
+.personaggi { margin: 0; }
+.personaggi dt {
+  font-size: 1.35rem;
+  margin-top: 2rem;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid var(--riga-tenue);
+}
+.personaggi dt small {
+  font-size: 0.95rem;
+  color: var(--fumo);
+  font-style: italic;
+  margin-left: 0.4rem;
+}
+.personaggi dd { margin: 0.6rem 0 0; }
+
+/* ---------- cronologia ---------- */
+.cronologia {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 2rem;
+}
+.cronologia li {
+  display: grid;
+  grid-template-columns: 5.2rem 1fr;
+  gap: 0.8rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--riga-tenue);
+}
+.cronologia b {
+  font-weight: normal;
+  color: var(--bacca);
+  font-variant-numeric: lining-nums;
+}
+
+/* ---------- indice della home ---------- */
+.indice {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+.indice li {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--riga-tenue);
+}
+.indice a { font-size: 1.25rem; }
+.indice p { margin: 0.15rem 0 0; color: var(--fumo); font-size: 1.02rem; }
+
+/* ---------- piè di pagina ---------- */
+.piede {
+  max-width: calc(var(--misura) + 2 * var(--margine));
+  margin: 0 auto;
+  padding: 1.5rem var(--margine) 3rem;
+  border-top: 1px solid var(--riga-tenue);
+  font-size: 0.95rem;
+  color: var(--fumo);
+}
+.piede p { margin: 0 0 0.5rem; }
+
+@media (min-width: 52rem) {
+  main { padding-top: 3.5rem; }
+  .pentagramma.ridotto a { grid-template-columns: 2rem 1fr; }
+}
+
+@media print {
+  .testata nav, .pentagramma.ridotto, .avanti-indietro { display: none; }
+  body { background: #fff; color: #000; }
+}
