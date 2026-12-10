@@ -3,14 +3,17 @@
 Un sito leggero, in italiano, che spiega *A Christmas Carol* (1843) di Charles Dickens:
 le cinque strofe una per una, i personaggi, i temi, il contesto vittoriano e la fortuna dell'opera.
 
-Solo HTML e CSS statici: niente framework, niente JavaScript, niente font esterni.
+Solo HTML e CSS statici: niente framework né font esterni. Un piccolo script facoltativo
+(`assets/tema.js`) gestisce il selettore del tema chiaro/scuro/sistema; senza JavaScript
+il sito segue il tema del sistema.
 
 ## Struttura
 
 - `index.html`: presentazione e indice
 - `strofe/strofa-1.html` … `strofa-5.html`: riassunto e analisi di ogni strofa
 - `personaggi.html`, `temi.html`, `contesto.html`, `eredita.html`
-- `assets/style.css`: unico foglio di stile (tema chiaro e scuro automatici)
+- `assets/style.css`: unico foglio di stile (tema chiaro e scuro)
+- `assets/tema.js`: selettore del tema
 
 ## Vederlo in locale
 
