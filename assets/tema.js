@@ -39,3 +39,23 @@
     });
   }
 })();
+
+/* Menu della testata su telefono: se scorre in orizzontale, mostra la
+   sfumatura a destra e porta in vista la sezione corrente. */
+(function () {
+  var nav = document.querySelector(".testata nav");
+  if (!nav) return;
+  function aggiorna() {
+    var scorre = nav.scrollWidth > nav.clientWidth + 1;
+    nav.classList.toggle("scorre", scorre);
+    nav.classList.toggle("fine", scorre && nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 2);
+  }
+  var corrente = nav.querySelector("a[aria-current]");
+  if (corrente && nav.scrollWidth > nav.clientWidth) {
+    var destra = corrente.offsetLeft + corrente.offsetWidth - nav.clientWidth + 24;
+    if (destra > 0) nav.scrollLeft = destra;
+  }
+  aggiorna();
+  nav.addEventListener("scroll", aggiorna, { passive: true });
+  window.addEventListener("resize", aggiorna);
+})();

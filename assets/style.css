@@ -1,6 +1,29 @@
 /* Canto di Natale — foglio di stile unico.
    Palette: nebbia di Londra (carta), fuliggine (inchiostro), agrifoglio e bacca. */
 
+/* Libre Caslon Text (SIL Open Font License, vedi fonts/OFL.txt) */
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url("fonts/caslon-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url("fonts/caslon-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url("fonts/caslon-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --carta: #e3e6df;
   --carta-2: #d7dbd2;
@@ -11,8 +34,8 @@
   --riga: #1f2b33;
   --riga-tenue: rgba(31, 43, 51, 0.28);
 
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
-    "URW Palladio L", P052, Georgia, "DejaVu Serif", serif;
+  --serif: "Libre Caslon Text", "Iowan Old Style", "Palatino Linotype", Palatino,
+    "Book Antiqua", Georgia, serif;
   --misura: 36rem;
   --margine: 16px;
   color-scheme: light dark;
@@ -58,7 +81,8 @@ body {
   font-size: 1.1875rem;
   line-height: 1.62;
   font-kerning: normal;
-  font-variant-ligatures: common-ligatures oldstyle-nums;
+  font-variant-ligatures: common-ligatures;
+  font-variant-numeric: oldstyle-nums;
   hyphens: manual;
   overflow-wrap: break-word;
 }
@@ -436,7 +460,7 @@ hr {
 
 @media (max-width: 40rem) {
   body {
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
     line-height: 1.6;
     -webkit-tap-highlight-color: rgba(161, 34, 45, 0.15);
   }
@@ -449,7 +473,27 @@ hr {
     grid-template-areas: "marchio tema" "nav nav";
     gap: 0.3rem 0.5rem;
   }
-  .testata nav ul { justify-content: flex-start; }
+  /* menu su una riga: se non ci sta, scorre in orizzontale */
+  .testata nav {
+    margin: 0 calc(-1 * var(--margine));
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .testata nav::-webkit-scrollbar { display: none; }
+  .testata nav.scorre {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+  .testata nav.scorre.fine { -webkit-mask-image: none; mask-image: none; }
+  .testata nav ul {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    width: max-content;
+    padding: 0 var(--margine);
+    gap: 0 0.95rem;
+  }
+  .testata ul a { white-space: nowrap; }
   .marchio { white-space: nowrap; }
   .tema button { width: 2.3rem; height: 2.3rem; }
   .marchio { font-size: 1.2rem; padding: 0.3rem 0; }
@@ -459,7 +503,7 @@ hr {
   h1 { font-size: clamp(2rem, 9vw, 2.5rem); }
   h2 { font-size: 1.4rem; margin: 2.2rem 0 0.6rem; }
   h3 { font-size: 1.15rem; margin: 1.6rem 0 0.3rem; }
-  .sommario { font-size: 1.12rem; margin-bottom: 1.6rem; }
+  .sommario { font-size: 1.16rem; margin-bottom: 1.6rem; }
   .occhiello { font-size: 0.98rem; margin-bottom: 1.1rem; }
 
   .frontespizio { padding: 0.8rem 0 1.6rem; }
